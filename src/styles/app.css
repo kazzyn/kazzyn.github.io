@@ -60,7 +60,6 @@ body { background: #17191c; color: var(--ink-100); font-family: var(--font-sans)
 .photo { position: fixed; inset: 0; z-index: calc(var(--z-ui) - 2); display: grid; place-content: center; overflow: hidden; background: #0b0d10; pointer-events: none; }
 .photo img { display: block; height: var(--tall); width: calc(var(--tall) * 4 / 3); max-width: none; transform: translateY(var(--down)); }
 .photo__edge { position: fixed; left: 0; top: 0; bottom: 0; z-index: calc(var(--z-ui) - 1); width: 4px; background: var(--signal); pointer-events: none; }
-.cinema__say { position: absolute; left: 0; right: 0; bottom: 0; height: var(--letterbox); margin: 0; display: grid; place-items: center; font-size: clamp(16px, 2.6vh, 24px); font-weight: 600; color: #ffffff; }
 
 /* ---------- Welcome card: one huge word, then who this is ---------- */
 .boss { position: fixed; inset: 0; z-index: var(--z-hud); display: grid; place-content: center; justify-items: center; pointer-events: none; text-align: center; }

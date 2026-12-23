@@ -23,7 +23,6 @@ const ui = {
   photo: $("photo"),
   photoImg: $<HTMLImageElement>("photoImg"),
   photoEdge: $("photoEdge"),
-  say: $("say"),
   hud: $("hud"),
   labels: $("labels"),
   labelMonitor: $("label-monitor"),
@@ -138,7 +137,7 @@ function playBoss(): Promise<void> {
     });
     bossTl.set(ui.boss, { opacity: 1, y: 0, filter: "blur(0px)" });
     // hard in, hold, then the original exit: lift, blur and fade (360ms, ease-exit)
-    bossTl.to(ui.boss, { opacity: 0, y: -14, filter: "blur(6px)", duration: DUR.exit, ease: EASE.exit }, 2.6);
+    bossTl.to(ui.boss, { opacity: 0, y: -14, filter: "blur(6px)", duration: DUR.exit, ease: EASE.exit }, 3.6);
   });
 }
 
@@ -350,10 +349,6 @@ function stageOpening() {
   ui.photo.hidden = ui.photoEdge.hidden = false;
   reframe();
 }
-/** One line in the lower letterbox bar. */
-function say(line: string) {
-  gsap.timeline().to(ui.say, { opacity: 0, duration: DUR.cut, ease: "none" }).call(() => (ui.say.textContent = line)).to(ui.say, { opacity: 1, duration: DUR.ui, ease: "none" });
-}
 
 const machine = new Machine({
   loading: {
@@ -385,15 +380,12 @@ const machine = new Machine({
         });
         // The real desk, drifting back; an edge crosses it and leaves the 3D one, still dark;
         // then the light bar and the tablet come on and you lean back in the chair.
-        tl.call(say, ["This is my real desk."], 0.5);
         tl.to(opening, { zoom: 1, duration: 4.3, ease: "sine.out" }, 0);
         tl.to(opening, { wipe: 1, duration: 1.7, ease: "power2.inOut" }, 1.9);
-        tl.call(say, ["This is the one I built."], 2.5);
         tl.call(() => desk.setLamp(true, 0.5), undefined, 3.9);
         tl.call(() => desk.wake("about", false), undefined, 4.2);
         tl.call(() => void rig.flyTo(seated(), { duration: 2, ease: "power2.inOut" }), undefined, 4.3);
         tl.to(opening, { leave: 1, duration: 2, ease: "power2.inOut" }, 4.3);
-        tl.call(say, [""], 5.4);
         introTl = tl;
       });
     },
@@ -405,7 +397,6 @@ const machine = new Machine({
       ui.photo.hidden = ui.photoEdge.hidden = true;
       world.camera.fov = FOV;
       world.camera.clearViewOffset(); // also applies the lens
-      say("");
       ui.skip.hidden = true;
       ui.cinema.classList.remove("is-on"); // bars slide out as the visitor takes control
     },
