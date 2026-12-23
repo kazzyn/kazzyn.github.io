@@ -6,7 +6,6 @@ import { World, FOV } from "./scene/World";
 import { buildDesk, previewsReady } from "./scene/Desk";
 import { CameraRig, SHOTS, seatedShot, type Shot } from "./scene/CameraRig";
 import { Picker, type Hotspot } from "./scene/Picker";
-import { frameOpening, PHOTO_SRC } from "./scene/opening";
 import { Machine, PARENT, type StateId } from "./state/machine";
 import { DUR, EASE, motion, wait, playShot, exitShot, fireCut } from "./motion";
 import { buildRoster, buildDeck, buildAbout, buildContact, startClock } from "./ui/overlays";
@@ -20,9 +19,6 @@ const ui = {
   loaderFill: $("loaderFill"),
   cinema: $("cinema"),
   boss: $("boss"),
-  photo: $("photo"),
-  photoImg: $<HTMLImageElement>("photoImg"),
-  photoEdge: $("photoEdge"),
   hud: $("hud"),
   labels: $("labels"),
   labelMonitor: $("label-monitor"),
@@ -82,7 +78,6 @@ async function runLoader() {
   };
   const started = performance.now();
 
-  if (!skipIntro) ui.photoImg.src = PHOTO_SRC;
   stage("Loading fonts", 10);
   await Promise.all([
     document.fonts.load('800 32px "DM Sans Variable"'),
@@ -108,7 +103,6 @@ async function runLoader() {
   desk.redrawTablet();
   // Compile shaders now so the first camera move does not stutter.
   world.renderer.compile(world.scene, world.camera);
-  if (!skipIntro) await ui.photoImg.decode().catch(() => (skipIntro = true)); // no photo, no opening
   stage("Ready", 100);
 
   if (skipIntro) return wait(0.6); // let the counter land, then straight to the desk
@@ -340,14 +334,11 @@ let introTl: gsap.core.Timeline | null = null;
 let litBefore = true;
 let resolveIntro: (() => void) | null = null;
 
-const opening = { zoom: 1.07, wipe: 0, leave: 0 };
-const reframe = () => frameOpening(world.camera, FOV, ui.photo, ui.photoEdge, opening);
 function stageOpening() {
-  rig.set(SHOTS.photo);
+  const seat = seated();
+  rig.set({ ...seat, position: seat.position.lerp(seat.target, 0.17) }); // leaning in, light bar still in view
   desk.setLamp(false);
   desk.wake("about", "off");
-  ui.photo.hidden = ui.photoEdge.hidden = false;
-  reframe();
 }
 
 const machine = new Machine({
@@ -364,7 +355,7 @@ const machine = new Machine({
 
   intro: {
     enter() {
-      if (ui.photo.hidden) {
+      if (skipIntro || motion.reduced) {
         rig.set(seated());
         return;
       }
@@ -376,16 +367,12 @@ const machine = new Machine({
             introTl = null; // from here Esc finishes the title card instead
             void playBoss().then(resolve);
           },
-          onUpdate: reframe,
         });
-        // The real desk, drifting back; an edge crosses it and leaves the 3D one, still dark;
-        // then the light bar and the tablet come on and you lean back in the chair.
-        tl.to(opening, { zoom: 1, duration: 4.3, ease: "sine.out" }, 0);
-        tl.to(opening, { wipe: 1, duration: 1.7, ease: "power2.inOut" }, 1.9);
-        tl.call(() => desk.setLamp(true, 0.5), undefined, 3.9);
-        tl.call(() => desk.wake("about", false), undefined, 4.2);
-        tl.call(() => void rig.flyTo(seated(), { duration: 2, ease: "power2.inOut" }), undefined, 4.3);
-        tl.to(opening, { leave: 1, duration: 2, ease: "power2.inOut" }, 4.3);
+        // The desk in the dark; the light bar and the tablet come on and you lean back in the chair.
+        tl.call(() => desk.setLamp(true, 0.5), undefined, 0.9);
+        tl.call(() => desk.wake("about", false), undefined, 1.2);
+        tl.call(() => void rig.flyTo(seated(), { duration: 2.2, ease: "power2.inOut" }), undefined, 1.2);
+        tl.set({}, {}, 3.4); // WELCOME waits for the camera
         introTl = tl;
       });
     },
@@ -394,9 +381,6 @@ const machine = new Machine({
       resolveIntro = null;
       if (!desk.lampOn()) desk.setLamp(true, 0.3); // skipped before it came on
       desk.wake("about", false);
-      ui.photo.hidden = ui.photoEdge.hidden = true;
-      world.camera.fov = FOV;
-      world.camera.clearViewOffset(); // also applies the lens
       ui.skip.hidden = true;
       ui.cinema.classList.remove("is-on"); // bars slide out as the visitor takes control
     },

@@ -1,6 +1,5 @@
 import * as THREE from "three";
 
-/** The lens for everything but the opening, which borrows the photo's. */
 export const FOV = 42;
 
 /** Renderer, scene, camera and the frame loop. */

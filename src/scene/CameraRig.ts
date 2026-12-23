@@ -11,8 +11,6 @@ const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 /** Named camera setups. Monitor and phone are computed from the scene. The desk is only painted as seen from about here: a new viewpoint also goes in EYES in blender/web.py. */
 export const SHOTS = {
-  /** Where the desk photo was taken from (blender/photo.py prints it). */
-  photo: { position: v(0, 1.1161, 0.5261), target: v(0.01897, 0.8688, -0.4427) },
   seated: { position: v(0.03, 1.26, 0.84), target: v(0.09, 0.925, -0.25) },
   contact: { position: v(-0.12, 1.24, 0.62), target: v(-0.22, 0.8, -0.16) },
 } satisfies Record<string, Shot>;

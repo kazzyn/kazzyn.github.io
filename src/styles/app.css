@@ -56,11 +56,6 @@ body { background: #17191c; color: var(--ink-100); font-family: var(--font-sans)
 }
 @keyframes arrow-through { 45% { transform: translateX(16px); opacity: 0; } 46% { transform: translateX(-16px); opacity: 0; } }
 
-/* ---------- The opening: photo, moving edge, one line in the lower bar (scene/opening.ts) ---------- */
-.photo { position: fixed; inset: 0; z-index: calc(var(--z-ui) - 2); display: grid; place-content: center; overflow: hidden; background: #0b0d10; pointer-events: none; }
-.photo img { display: block; height: var(--tall); width: calc(var(--tall) * 4 / 3); max-width: none; transform: translateY(var(--down)); }
-.photo__edge { position: fixed; left: 0; top: 0; bottom: 0; z-index: calc(var(--z-ui) - 1); width: 4px; background: var(--signal); pointer-events: none; }
-
 /* ---------- Welcome card: one huge word, then who this is ---------- */
 .boss { position: fixed; inset: 0; z-index: var(--z-hud); display: grid; place-content: center; justify-items: center; pointer-events: none; text-align: center; }
 /* the room dims behind the card; oversized because the exit lifts it 14px */

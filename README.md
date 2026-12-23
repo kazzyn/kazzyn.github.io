@@ -2,7 +2,7 @@
 
 Live at **https://noicetiful.github.io**
 
-A 3D desk portfolio (Vite + TypeScript + Three.js + GSAP). It opens on a photo of the real desk, which turns into the 3D one. Then each thing on it is a chapter: the **monitor** for web projects, the **phone** for mobile projects, the **tablet** for about me.
+A 3D desk portfolio (Vite + TypeScript + Three.js + GSAP). It opens on the desk in the dark, and the light comes on. Then each thing on it is a chapter: the **monitor** for web projects, the **phone** for mobile projects, the **tablet** for about me.
 
 The desk is a model of the real one, built in Blender (`blender/`), with its lighting painted into pictures so the browser has nothing to light.
 
@@ -20,7 +20,7 @@ npm run tokens     # regenerate src/styles/tokens.css from design/tokens.json
 | Plan beat | Status |
 |---|---|
 | Loader | Counter, progress bar and stage labels driven by the real load steps (fonts, set, screens). Holds the tagline for at least 1.2s. |
-| Opening | A photo of the real desk, letterboxed. An edge crosses it and leaves the 3D desk, seen from exactly where the photo was taken; the light bar and the tablet come on, the camera leans back, and WELCOME is simply there with the name and role under it. **Skip intro** from the first frame (or Esc). Plays once; `?intro` replays it. |
+| Opening | The desk in the dark, letterboxed. The light bar and the tablet come on, the camera leans back, and WELCOME is simply there with the name and role under it. **Skip intro** from the first frame (or Esc). Plays once; `?intro` replays it. |
 | Choose | Labels pinned to the monitor, phone and tablet. The pins send out a slow ring until you point at them; hover wipes the tag yellow, brightens that screen and slows the idle sway; cursor parallax uses `gsap.quickTo`. The phone buzzes now and then. Clicking the light bar on top of the monitor switches it. |
 | Monitor | Camera dollies until the screen fills the view, then the DOM takes over with the web projects (DossierCards). The 3D screen texture shares the overlay's layout, so the handover lands on the same picture. |
 | Phone | Phone lifts off the mat to face the camera, the screen wakes, then the PhoneDeck takes over (the cards follow your finger or mouse, or ← →). |
@@ -46,7 +46,6 @@ src/
   scene/World.ts         renderer, camera and frame loop
   scene/Desk.ts          loads public/desk/, fades the light bar, draws the three screens
   scene/CameraRig.ts     camera shots, flyTo, fit-to-screen, drift and parallax
-  scene/opening.ts       lines the desk photo up with the 3D desk and moves the edge across
   scene/Picker.ts        raycast hover and click
   ui/overlays.ts         monitor list, phone deck, about me, contact, clocks
   content/projects.ts    projects and their stories (problem, what I did, how it turned out), about me and contact links
@@ -63,8 +62,6 @@ Edit the Blender scripts, then run `blender/web.sh /some/work/folder` (about 8 m
 - `ds.css` is the design system's `bundle.css` unchanged except for that import. Its reset `.dp-root button { font: inherit; padding: 0; background: none; color: inherit }` outranks the single-class `.dp-btn` rules, so `<button class="dp-btn">` loses its label font, padding and fill. `app.css` restores them at the end. Worth fixing in the design system itself.
 - The clock shows UTC+8, as in the HUD spec.
 
-## The desk photo
-
-`public/about/desk-photo.webp` is made by `blender/photo.py` from the original photo. It puts our own pictures on both screens, takes the picture off the mug and levels the camera. If the first project changes, run it again so the monitor in the photo matches the 3D one.
+## The résumé
 
 The résumé in `public/about/` has the phone number taken out. Take it out again when you replace the file.
