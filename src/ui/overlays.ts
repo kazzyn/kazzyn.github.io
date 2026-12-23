@@ -182,7 +182,7 @@ export function buildDeck() {
   screen.addEventListener("pointermove", (e) => {
     if (sx === null) return;
     const dx = e.clientX - sx;
-    if (!held && Math.abs(dx) < 6) return;
+    if (!held && Math.abs(dx) < 12) return; // a click can slip a little
     if (!held) screen.setPointerCapture(e.pointerId);
     held = true;
     wrap.classList.add("is-held");

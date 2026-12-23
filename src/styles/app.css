@@ -18,6 +18,7 @@
 @media (max-width: 720px) { :root { --inset: 16px; } }
 
 html, body { margin: 0; height: 100%; overflow: hidden; }
+.dp-root a { -webkit-user-drag: none; } /* a click that slips a little is still a click, not a dragged link */
 body { background: #17191c; color: var(--ink-100); font-family: var(--font-sans); }
 :where(.dp-root) a { color: inherit; }
 [hidden] { display: none !important; }
@@ -145,7 +146,8 @@ body[data-state="contact"] .prompt-in { display: inline-flex; }
 .dp-root .web__close:hover { background: var(--signal); rotate: 90deg; }
 .dp-root .web__close:active { scale: 0.9; }
 
-.web__rail { position: absolute; z-index: 2; left: calc(40 * var(--u)); top: calc(88 * var(--u)); bottom: calc(56 * var(--u)); width: calc(308 * var(--u)); }
+/* No bottom: it sits above the link button, and any taller it would take that button's clicks. */
+.web__rail { position: absolute; z-index: 2; left: calc(40 * var(--u)); top: calc(88 * var(--u)); width: calc(308 * var(--u)); }
 .web__rows { list-style: none; margin: 0; padding: 0; max-height: 100%; overflow-y: auto; display: grid; gap: calc(10 * var(--u)); }
 .dp-root .web__row { position: relative; display: grid; align-content: center; gap: calc(3 * var(--u)); width: calc(290 * var(--u)); height: calc(92 * var(--u)); min-height: 60px; padding: 0 calc(18 * var(--u)); overflow: hidden; border-radius: var(--r); background: var(--char-2); color: var(--on-char); text-align: left; cursor: pointer; isolation: isolate; transition: width 420ms var(--ease-settle), color var(--dur-cut) var(--ease-ui) 80ms, background-color var(--dur-ui) var(--ease-ui); }
 .web__thumb { position: absolute; right: 0; top: 0; width: calc(104 * var(--u)); height: 100%; object-fit: cover; object-position: top; clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); transition: scale 620ms var(--ease-settle); transform-origin: right; }
