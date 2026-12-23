@@ -13,7 +13,7 @@ npm run build      # type-check + production build into dist/
 npm run tokens     # regenerate src/styles/tokens.css from design/tokens.json
 ```
 
-Every push to `main` builds the site and puts it live (`.github/workflows/deploy.yml`). The address used by link previews is set there too.
+`npm run deploy` builds the site and puts it live from the `gh-pages` branch. Pushing to `main` alone does not change the live site. The address used by link previews is set in `scripts/deploy.sh`.
 
 ## What phase 1 covers
 
@@ -38,6 +38,7 @@ Not in phase 1 (by plan): live iframes on the monitor and the seamless zoom hand
 design/                  v2 "Field broadcast" design system: tokens.json + README (source of truth)
 blender/                 the desk itself, and web.sh which writes public/desk/
 scripts/build-tokens.mjs tokens.json → src/styles/tokens.css
+scripts/deploy.sh        builds and publishes the site
 src/
   main.ts                the director: states, loader, labels, hover, keys, history
   motion.ts              duration and ease tokens for GSAP, reduced-motion flag, shot helpers
