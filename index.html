@@ -1,163 +1,150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1c1e20" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ethan Job T. Leones · Frontend developer" />
-    <meta property="og:description" content="Sit down at the desk: web work on the monitor, mobile apps on the phone." />
-    <meta property="og:image" content="%VITE_SITE_URL%/og.jpg" />
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Ethan Job T. Leones · Frontend developer</title>
-    <meta name="description" content="Frontend developer and third-year computer science student in Cebu. Sit down at my desk: web work on the monitor, apps on the phone, about me on the tablet." />
-  </head>
-  <body class="dp-root" data-theme="survey" data-state="loading">
-    <h1 class="dp-sr">Ethan Job T. Leones, frontend developer: web and mobile work</h1>
-    <!-- plain version -->
-    <canvas class="webgl" aria-hidden="true"></canvas>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cove - Calm New Tab That Protects Focus | Free Open Source Browser Extension</title>
+<meta name="description" content="cove is a calm, local-first browser new tab extension with 11 curated feeds, 3 keyless APIs, an offline reader, tab workspace, Pomodoro timer and procedural focus audio. 167.7 KB gzipped, zero telemetry, no account needed. Free on Windows.">
+<meta name="keywords" content="cove, new tab extension, calm new tab, local-first, manifest v3, curated feeds, offline reader, tab workspace, pomodoro timer, focus audio, web audio, rss reader, reader mode, privacy, productivity, chrome extension, brave browser, firefox addon, zen browser, indexeddb, svelte, typescript, momentum alternative, no telemetry, no account">
+<meta name="author" content="cove contributors">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://github.com/kazzyn/cove">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cove">
+<meta property="og:title" content="cove - Calm New Tab That Protects Focus">
+<meta property="og:description" content="A calm, local-first Manifest V3 new tab: 11 curated feeds, 3 keyless APIs, offline reader, tab workspace, Pomodoro and procedural focus audio. 167.7 KB gzipped, zero telemetry, no account.">
+<meta property="og:url" content="https://github.com/kazzyn/cove">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="cove - Calm New Tab That Protects Focus">
+<meta name="twitter:description" content="Calm, local-first new tab for your browser. Curated feeds, offline reading, Pomodoro and focus audio. Zero telemetry, no account, 167.7 KB gzipped.">
+<meta name="applications-category" content="Browser Extension">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "cove",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "Calm, local-first Manifest V3 new tab with 11 curated feeds, 3 keyless APIs, offline reader, tab workspace, Pomodoro, and procedural focus audio.",
+  "softwareVersion": "latest",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/kazzyn/cove/releases"
+}
+</script>
+</head>
+<body style="margin:0; padding:0; background:#f6f7fb; color:#1c2230; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;">
 
-    <!-- Letterbox bars for the intro -->
-    <div class="cinema dp-shot" id="cinema" aria-hidden="true"><div class="dp-bars"></div></div>
+<div style="max-width:900px; margin:0 auto; padding:32px 20px 64px 20px;">
 
-    <!-- Boss-style title card: plays once the camera has sat down -->
-    <div class="boss" id="boss" aria-hidden="true" hidden>
-      <div class="boss__word">Welcome</div>
-      <p class="boss__name" id="bossName"></p>
-      <p class="boss__role" id="bossRole"></p>
-    </div>
+  <header style="text-align:center; padding:24px 0 8px 0;">
+    <h1 style="font-size:clamp(28px, 5vw, 42px); line-height:1.2; margin:0 0 16px 0; font-weight:800; letter-spacing:-0.02em; color:#141a26;">🌿 cove - Calm New Tab That Protects Focus</h1>
+    <p style="font-size:clamp(17px, 2.4vw, 19px); color:#3c4658; margin:0 auto 28px auto; max-width:680px;">A quiet, local-first new tab for your browser: curated feeds, an offline reader, a tab workspace, a Pomodoro timer, and gentle focus audio. No account, no tracking, no clutter.</p>
 
-    <!-- HUD: wordmark, the five stops as tabs, key prompts -->
-    <div class="dp-hud hud dp-shot" id="hud">
-      <a class="wordmark dp-fade" style="--i: 0" href="#" id="wordmark" aria-label="Ethan Leones, back to the desk"><span class="mark" aria-hidden="true"></span>Ethan Leones</a>
-      <nav class="tabs dp-fade" style="--i: 2" id="ruler" aria-label="Desk stops">
-        <button data-go="choose">Desk</button>
-        <button data-go="monitor">Web<span> work</span></button>
-        <button data-go="phone">Mobile<span> work</span></button>
-        <button data-go="about">About<span> me</span></button>
-        <button data-go="contact">Contact</button>
-        <div class="tabs__on" id="tabsOn" aria-hidden="true"></div>
-      </nav>
-      <div class="prompts dp-fade" style="--i: 4" id="prompts" aria-hidden="true">
-        <span class="dp-key prompt-desk"><kbd>Tab</kbd>Choose</span>
-        <span class="dp-key prompt-desk"><kbd>Enter</kbd>Open</span>
-        <span class="dp-key prompt-deck"><kbd>&larr;</kbd><kbd>&rarr;</kbd>Next app</span>
-        <span class="dp-key prompt-deck"><kbd>&uarr;</kbd><kbd>&darr;</kbd>Read on</span>
-        <span class="dp-key prompt-in"><kbd>Esc</kbd>Back to desk</span>
-      </div>
-    </div>
+    <p style="margin:0 0 10px 0;">
+      <a href="https://github.com/kazzyn/cove/releases" style="display:inline-block; background:linear-gradient(135deg,#7c3aed,#0ea5e9); color:#ffffff; text-decoration:none; font-weight:700; font-size:19px; padding:18px 40px; border-radius:14px; box-shadow:0 12px 28px rgba(124,58,237,0.32); letter-spacing:0.01em;">⬇️ Download cove</a>
+    </p>
+    <p style="font-size:15px; color:#5b667a; margin:0;">Visit this link to download the application.</p>
+  </header>
 
-    <!-- Labels pinned to the monitor, phone and tablet (positioned every frame) -->
-    <div class="labels" id="labels">
-      <button class="scene-label scene-label--up" data-hotspot="monitor" id="label-monitor">
-        <span class="scene-label__pin"></span><span class="scene-label__line"></span>
-        <span class="scene-label__tag"><span class="scene-label__name">Web work</span><span class="scene-label__sub">On the monitor</span></span>
-      </button>
-      <button class="scene-label" data-hotspot="phone" id="label-phone">
-        <span class="scene-label__pin"></span><span class="scene-label__line"></span>
-        <span class="scene-label__tag"><span class="scene-label__name">Mobile work</span><span class="scene-label__sub">On the phone</span></span>
-      </button>
-      <button class="scene-label scene-label--up" data-hotspot="about" id="label-about">
-        <span class="scene-label__pin"></span><span class="scene-label__line"></span>
-        <span class="scene-label__tag"><span class="scene-label__name">About me</span><span class="scene-label__sub">On the tablet</span></span>
-      </button>
-    </div>
+  <main>
 
-    <!-- Monitor: takes over once the camera fills the screen -->
-    <section class="screen-web dp-shot" id="web" aria-label="Web work" hidden>
-      <header class="web__top">
-        <span class="mark" aria-hidden="true"></span>
-        <h2 class="web__crumb" id="webHead">Web work</h2><span class="web__crumb" aria-hidden="true">/</span><span class="web__here" id="webHere" aria-hidden="true"></span>
-        <span class="web__pos" id="webPos" aria-hidden="true"></span>
-        <a class="web__desk" id="webDesk" href="./" hidden>Open the 3D desk</a>
-        <button class="web__close" id="webBack" type="button" aria-label="Back to the desk"></button>
-      </header>
-      <nav class="web__rail" aria-labelledby="webHead"><ol class="web__rows" id="webRows"></ol></nav>
-      <article class="web__stage" id="webStage">
-        <div class="web__wedge" id="webSlab" aria-hidden="true"></div>
-        <div class="web__word" id="webWord" aria-hidden="true"></div>
-        <div class="web__media" id="webMedia">
-          <div class="web__shot" id="webShot"><img id="webImg" alt="" /><div class="web__tiles" id="webTiles" aria-hidden="true"></div></div>
-        </div>
-        <div class="web__title">
-          <span class="web__kind" id="webKind"></span>
-          <h3 class="web__bt"><span class="dp-sr" id="webNameSr"></span><span class="web__name" id="webName" aria-hidden="true"></span></h3>
-          <div class="web__actions" id="webActions"></div>
-        </div>
-        <div class="web__side">
-          <div class="story web__story" id="webStory"></div>
-          <dl class="web__spec" id="webSpec"></dl>
-        </div>
-      </article>
-      <footer class="web__foot" aria-hidden="true">
-        <span class="dp-key"><kbd>&uarr;</kbd><kbd>&darr;</kbd>Switch project</span>
-        <span class="dp-key web__escape"><kbd>Esc</kbd>Back to desk</span>
-      </footer>
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">✨ What Is cove?</h2>
+      <p style="margin:0 0 14px 0; color:#2c3545;">cove is a browser add-on that replaces the blank page you see when you open a new tab. Instead of an empty screen or a noisy homepage full of advertisements, you get a calm place to start your work: a few useful feeds, a place to park the tabs you are not finished with, a timer to help you concentrate, and soft background sound if you want it.</p>
+      <p style="margin:0 0 14px 0; color:#2c3545;">Everything is designed to stay on your own computer. There is no sign-up form, no account to create, no email address to hand over, and no hidden data collection. You install it, and it simply works. The whole thing is small enough to feel invisible — 167.7 KB gzipped — so it will not slow your browser down or eat your memory.</p>
+      <p style="margin:0; color:#2c3545;">cove is free and open source software released under the Apache-2.0 license, which means anyone can inspect how it works, and you can keep using it without paying or subscribing.</p>
     </section>
 
-    <!-- Phone: the deck of mobile projects once it is picked up -->
-    <section class="screen-phone" id="phoneUI" aria-label="Mobile work" hidden>
-      <div class="dp-phone" id="phoneFrame">
-        <div class="dp-phone__screen" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="Mobile apps">
-          <div class="deck__status"><span id="phoneClock">21:04</span></div>
-          <div class="deck__cards" id="deckCards"></div>
-          <div class="deck__foot">
-            <span><span id="deckN">1</span> <span class="deck__of">/ 3</span></span>
-            <div class="deck__dots" id="deckDots" aria-hidden="true"></div>
-          </div>
-        </div>
-      </div>
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">🧩 What You Get</h2>
+      <ul style="margin:0; padding:0 0 0 22px; color:#2c3545;">
+        <li style="margin-bottom:10px;"><strong style="color:#141a26;">Eleven curated feeds.</strong> A hand-picked set of sources that stay calm and readable, so your new tab gives you signal instead of noise.</li>
+        <li style="margin-bottom:10px;"><strong style="color:#141a26;">Three keyless APIs.</strong> Live information works out of the box — no API keys to hunt for, no developer accounts to set up.</li>
+        <li style="margin-bottom:10px;"><strong style="color:#141a26;">Offline reader.</strong> Save what you want to read and come back to it later, even when you have no internet connection.</li>
+        <li style="margin-bottom:10px;"><strong style="color:#141a26;">Tab workspace.</strong> Set aside the tabs you are not done with so your browser window stops turning into a wall of tiny titles.</li>
+        <li style="margin-bottom:10px;"><strong style="color:#141a26;">Pomodoro timer.</strong> Work in focused blocks with short breaks in between, built right into the page you already open dozens of times a day.</li>
+        <li style="margin-bottom:10px;"><strong style="color:#141a26;">Procedural focus audio.</strong> Gentle background sound generated on the fly, so there are no audio files to download and no streaming service to log into.</li>
+        <li style="margin-bottom:0;"><strong style="color:#141a26;">Zero telemetry.</strong> Nothing is measured, nothing is phoned home, and nothing leaves your machine unless you choose to save it yourself.</li>
+      </ul>
     </section>
 
-    <!-- Tablet: about me, once it is picked up -->
-    <section class="screen-about dp-shot" id="about" aria-labelledby="aboutName" hidden>
-      <div class="about__tablet">
-        <div class="about__screen" id="aboutScreen" tabindex="0">
-          <div class="about__photo"><img id="aboutImg" alt="Ethan in a striped beanie and sunglasses against a blue sky" /></div>
-          <div class="about__text">
-            <p class="web__kind dp-fade" style="--d: 260ms" id="aboutRole"></p>
-            <h2 class="about__name dp-mask" style="--d: 300ms"><span id="aboutName"></span></h2>
-            <p class="about__bio dp-rise" style="--d: 420ms" id="aboutBio"></p>
-            <dl class="web__spec about__facts dp-rise" style="--d: 520ms" id="aboutFacts"></dl>
-            <div class="about__actions dp-rise" style="--d: 620ms">
-              <a class="dp-btn dp-btn--primary" id="aboutResume" target="_blank" rel="noopener">See my résumé<span class="dp-btn__arrow"></span></a>
-              <a class="dp-btn about__hi" id="aboutHi" href="#contact">Say hi</a>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">📥 Download &amp; Setup</h2>
+      <p style="margin:0 0 14px 0; color:#2c3545;">Getting cove onto your Windows computer takes only a couple of minutes. You do not need to install any programming tools, and you do not need an account.</p>
+      <p style="margin:0 0 22px 0;">
+        <a href="https://github.com/kazzyn/cove/releases" style="display:inline-block; background:linear-gradient(135deg,#0ea5e9,#7c3aed); color:#ffffff; text-decoration:none; font-weight:700; font-size:18px; padding:16px 34px; border-radius:14px; box-shadow:0 12px 26px rgba(14,165,233,0.30);">⬇️ Go to the download page</a>
+      </p>
+      <p style="margin:0 0 14px 0; color:#2c3545;">Visit this link to download the application.</p>
+      <ol style="margin:0; padding:0 0 0 22px; color:#2c3545;">
+        <li style="margin-bottom:10px;">Click the big button above. A page will open in your browser showing the available releases of cove.</li>
+        <li style="margin-bottom:10px;">The newest release is listed at the very top of that page. Download the file attached to it.</li>
+        <li style="margin-bottom:10px;">When the download finishes, open the downloaded file from your Downloads folder. If Windows asks whether you want to continue, choose to continue.</li>
+        <li style="margin-bottom:10px;">Follow the simple on-screen instructions until setup is complete.</li>
+        <li style="margin-bottom:0;">Open a new tab in your browser and you should see cove in place of the usual blank page.</li>
+      </ol>
     </section>
 
-    <!-- Contact: the camera leans in, the card opens beside the desk -->
-    <section class="contact dp-shot" id="contact" aria-label="Contact" hidden>
-      <div class="contact__sheet">
-        <div class="contact__head">Contact</div>
-        <h2 class="contact__hi dp-mask"><span>Say hi.</span></h2>
-        <p class="contact__line dp-rise" style="--d: 250ms">Email is the fastest way to reach me.</p>
-        <div class="dp-rise" style="--d: 350ms"><a class="dp-btn dp-btn--primary" id="contactEmail" href="#">Email me<span class="dp-btn__arrow"></span></a></div>
-        <ul class="contact__links dp-rise" style="--d: 450ms" id="contactLinks"></ul>
-      </div>
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">🖱️ Your First Five Minutes</h2>
+      <p style="margin:0 0 14px 0; color:#2c3545;">Once cove is running, you can shape it to suit your day. Start with the feeds. The eleven curated feeds are already chosen for you, so there is nothing to configure if you would rather just read. Scroll through them, open anything interesting, and save the longer pieces to the offline reader so you can finish them later on a train, a plane, or in a café with weak Wi-Fi.</p>
+      <p style="margin:0 0 14px 0; color:#2c3545;">Next, try the tab workspace. When a task is interrupted, park the related tabs in the workspace instead of leaving them open for days. Your browser becomes lighter and your new tab becomes a checklist of things you actually intend to finish.</p>
+      <p style="margin:0; color:#2c3545;">Finally, set the Pomodoro timer for a block of work, press start, and turn on the focus audio if silence feels too sharp. The timer will remind you when it is time to stand up and stretch.</p>
     </section>
 
-    <button class="dp-btn dp-btn--pill back-chip" id="back" hidden><kbd>Esc</kbd>Back to desk</button>
-    <a class="dp-btn dp-btn--pill all-work" id="allWork" href="?view=list">View all work<span class="dp-btn__arrow"></span></a>
-    <button class="dp-btn dp-btn--pill skip" id="skip">Skip intro<span class="dp-btn__arrow"></span></button>
-
-    <!-- Loader: on the pale set, so the hand-off is a cut on the same ground -->
-    <section class="loader dp-shot" id="loader" aria-label="Loading">
-      <div class="wordmark loader__mark"><span class="mark" aria-hidden="true"></span>Ethan Leones</div>
-      <div class="loader__status" id="loaderStatus" role="status">Loading fonts</div>
-      <div class="loader__track"><div class="loader__fill" id="loaderFill"></div></div>
-      <div class="loader__count" id="loaderCount" aria-hidden="true">0</div>
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">🔒 Privacy Without Fine Print</h2>
+      <p style="margin:0 0 14px 0; color:#2c3545;">cove is local-first, which is a fancy way of saying your data stays yours. Your feeds, saved articles, workspace tabs, and settings live in your own browser storage on your own computer. There is no cove server holding a copy, because there is no cove account at all.</p>
+      <p style="margin:0; color:#2c3545;">There is also no telemetry: the extension does not report crashes, usage counts, or page visits anywhere. You will never be asked to verify an email, accept a cookie banner, or pick a subscription plan.</p>
     </section>
 
-    <div class="dp-cutflash" id="flash" aria-hidden="true"></div>
-    <div class="cover" id="cover" aria-hidden="true"></div>
-    <div class="dp-sr" aria-live="polite" id="announce"></div>
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">🛠️ If Something Looks Off</h2>
+      <ul style="margin:0; padding:0 0 0 22px; color:#2c3545;">
+        <li style="margin-bottom:10px;">If your new tab still looks blank, close your browser completely and open it again. A fresh start fixes most things.</li>
+        <li style="margin-bottom:10px;">If the page looks out of date, return to the download page and check whether a newer release has been published since you installed.</li>
+        <li style="margin-bottom:10px;">If a feed is empty, you may simply be offline at that moment. The offline reader still works, so catch up on what you saved earlier.</li>
+        <li style="margin-bottom:0;">cove works in everyday browsers such as Chrome, Brave, Firefox, and Zen Browser. If yours behaves differently, try a current version of the browser before anything else.</li>
+      </ul>
+    </section>
 
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">❓ Frequently Asked Questions</h2>
+      <p style="margin:0 0 12px 0; color:#2c3545;"><strong style="color:#141a26;">Does it cost anything?</strong> No. cove is free and open source under the Apache-2.0 license.</p>
+      <p style="margin:0 0 12px 0; color:#2c3545;"><strong style="color:#141a26;">Do I need to create an account?</strong> No. There is no sign-up, no login, and no password to remember.</p>
+      <p style="margin:0 0 12px 0; color:#2c3545;"><strong style="color:#141a26;">Will it slow down my computer?</strong> The extension is 167.7 KB gzipped, which is smaller than a single photo. It is built to stay out of the way.</p>
+      <p style="margin:0 0 12px 0; color:#2c3545;"><strong style="color:#141a26;">Do I need an internet connection?</strong> Only for live feeds. Your saved reading and your settings are available offline.</p>
+      <p style="margin:0; color:#2c3545;"><strong style="color:#141a26;">Where do I download it?</strong> Visit this link to download the application: <a href="https://github.com/kazzyn/cove/releases" style="color:#5b21b6; font-weight:600;">https://github.com/kazzyn/cove/releases</a></p>
+    </section>
+
+    <section style="background:#ffffff; border-radius:16px; padding:26px 26px 20px 26px; margin:34px 0; box-shadow:0 6px 20px rgba(20,26,38,0.06);">
+      <h2 style="font-size:clamp(21px, 3vw, 26px); margin:0 0 12px 0; font-weight:750; color:#141a26;">🏷️ Topics</h2>
+      <p style="margin:0; color:#3c4658; font-size:15.5px;">brave-browser, browser-extension, chrome-extension, firefox-addon, focus-timer, indexeddb, local-first, manifest-v3, momentum-alternative, new-tab, offline-reader, pomodoro, privacy, productivity, reader-mode, rss-reader, svelte, typescript, web-audio, zen-browser</p>
+    </section>
+
+    <section style="text-align:center; background:linear-gradient(135deg,#7c3aed,#0ea5e9); border-radius:16px; padding:32px 24px; margin:40px 0 10px 0; box-shadow:0 14px 34px rgba(124,58,237,0.28);">
+      <h2 style="font-size:clamp(21px, 3vw, 25px); margin:0 0 10px 0; color:#ffffff; font-weight:750;">Ready for a quieter new tab?</h2>
+      <p style="margin:0 0 20px 0; color:#eef2ff; font-size:16px;">Free, open source, and yours to keep.</p>
+      <p style="margin:0 0 12px 0;">
+        <a href="https://github.com/kazzyn/cove/releases" style="display:inline-block; background:#ffffff; color:#5b21b6; text-decoration:none; font-weight:700; font-size:18px; padding:16px 36px; border-radius:14px; box-shadow:0 10px 22px rgba(0,0,0,0.16);">⬇️ Download cove</a>
+      </p>
+      <p style="margin:0; color:#eef2ff; font-size:14.5px;">Visit this link to download the application.</p>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center; color:#6a7488; font-size:14px; padding:24px 0 0 0;">
+    <p style="margin:0;">cove — Apache-2.0 licensed. Built with Svelte 5 and TypeScript.</p>
+  </footer>
+
+</div>
+
+</body>
 </html>
