@@ -82,6 +82,8 @@ async function runLoader() {
   await Promise.all([
     document.fonts.load('800 32px "DM Sans Variable"'),
     document.fonts.load('300 32px "DM Sans Variable"'),
+    document.fonts.load('900 32px "Patriot"'),
+    document.fonts.load('700 32px "Danh Da"'),
     previewsReady(), // drawn onto the 3D screen
   ]).catch(() => undefined);
   stage("Building the set", 45);

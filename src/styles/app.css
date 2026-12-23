@@ -1,6 +1,10 @@
 /* Site layout on top of tokens.css + ds.css (the design system's component styles).
    Look: a lit grey studio with solid charcoal and white panels on it. Yellow marks the
-   selected thing and the next action, nothing else. Sentence case, one sans family. */
+   selected thing and the next action, nothing else. Sentence case. DM Sans for everything you
+   read; Patriot only for WELCOME, Danh Da only for the sideways word beside a project. */
+
+@font-face { font-family: "Patriot"; src: url("/fonts/Patriot-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Danh Da"; src: url("/fonts/DanhDa-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   --font-sans: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
@@ -61,7 +65,7 @@ body { background: #17191c; color: var(--ink-100); font-family: var(--font-sans)
 .boss { position: fixed; inset: 0; z-index: var(--z-hud); display: grid; place-content: center; justify-items: center; pointer-events: none; text-align: center; }
 /* the room dims behind the card; oversized because the exit lifts it 14px */
 .boss::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: rgba(10, 11, 13, 0.72); }
-.boss__word { font-weight: 800; font-size: clamp(80px, 17vw, 300px); line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; color: #ffffff; }
+.boss__word { font-family: "Patriot", var(--font-sans); font-weight: 900; font-size: clamp(80px, 17vw, 300px); line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; color: #ffffff; }
 .boss__name { margin: clamp(18px, 2vw, 34px) 0 0; font-weight: 800; font-size: clamp(28px, 4.2vw, 72px); line-height: 1.05; letter-spacing: -0.02em; color: var(--signal); }
 .boss__role { margin: 0.4em 0 0; font-weight: 600; font-size: clamp(17px, 1.8vw, 30px); line-height: 1.2; color: #ffffff; }
 @media (max-width: 480px) { .boss__word { font-size: 19vw; } }
@@ -164,7 +168,7 @@ body[data-state="contact"] .prompt-in { display: inline-flex; }
 
 .web__stage { position: absolute; inset: 0; }
 .web__wedge { position: absolute; right: 0; top: calc(56 * var(--u)); bottom: calc(310 * var(--u)); width: calc(400 * var(--u)); background: radial-gradient(circle, rgba(22, 24, 26, 0.16) 1.2px, transparent 1.4px) 0 0 / 7px 7px, var(--signal); clip-path: polygon(38% 0, 100% 0, 100% 100%, 8% 100%); }
-.web__word { position: absolute; right: calc(230 * var(--u)); bottom: calc(310 * var(--u)); writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 800; font-size: calc(124 * var(--u)); line-height: 0.74; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; color: #ffffff; pointer-events: none; user-select: none; }
+.web__word { position: absolute; right: calc(144 * var(--u)); bottom: calc(316 * var(--u)); writing-mode: vertical-rl; transform: rotate(180deg); font-family: "Danh Da", var(--font-sans); font-weight: 700; font-size: calc(196 * var(--u)); line-height: 0.712; text-transform: uppercase; white-space: nowrap; color: #ffffff; pointer-events: none; user-select: none; }
 
 .web__media { position: absolute; left: calc(380 * var(--u)); right: calc(348 * var(--u)); top: calc(88 * var(--u)); bottom: calc(310 * var(--u)); padding: calc(6 * var(--u)); background: #ffffff; border-radius: 4px; box-shadow: var(--sheet-shadow); }
 .web__shot { position: relative; height: 100%; overflow: hidden; background: #cfd3d6; }

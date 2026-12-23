@@ -59,6 +59,7 @@ Edit the Blender scripts, then run `blender/web.sh /some/work/folder` (about 8 m
 ## Notes on the design system
 
 - Fonts are self-hosted with `@fontsource-variable` (Bodoni Moda, DM Sans, JetBrains Mono) instead of the Google Fonts `@import` in the design system's `bundle.css`.
+- The two display fonts are in `public/fonts/`: Patriot Black by Hoang Le (WELCOME) and Danh Da Bold by Giang Nguyen (the sideways word), both from [Republish](https://republi.sh) by Behalf Studio, under the SIL Open Font License (`public/fonts/OFL.txt`).
 - `ds.css` is the design system's `bundle.css` unchanged except for that import. Its reset `.dp-root button { font: inherit; padding: 0; background: none; color: inherit }` outranks the single-class `.dp-btn` rules, so `<button class="dp-btn">` loses its label font, padding and fill. `app.css` restores them at the end. Worth fixing in the design system itself.
 - The clock shows UTC+8, as in the HUD spec.
 

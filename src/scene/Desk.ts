@@ -94,8 +94,8 @@ function drawMonitor(sc: ScreenCanvas) {
   ctx.restore();
   ctx.save();
   ctx.fontKerning = "none"; // the DOM sets these letters as separate spans
-  ctx.translate(1206, low - 28); ctx.rotate(-Math.PI / 2);
-  font(800, 124); ctx.letterSpacing = "-3.7px";
+  ctx.translate(1274, low - 34); ctx.rotate(-Math.PI / 2);
+  ctx.font = '700 196px "Danh Da", sans-serif';
   text((p.word ?? "").toUpperCase(), 0, 0, "#ffffff");
   ctx.restore();
 
