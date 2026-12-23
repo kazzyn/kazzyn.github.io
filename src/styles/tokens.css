@@ -1,0 +1,118 @@
+/* Desk portfolio design system — generated from tokens.json */
+:root {
+  --font-cine: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 160px;
+  --radius-0: 0;
+  --cut-s: 8px;
+  --cut-l: 20px;
+  --radius-round: 999px;
+  --none: none;
+  --dur-frame: 42ms;
+  --dur-cut: 120ms;
+  --dur-ui: 240ms;
+  --dur-line: 640ms;
+  --dur-shot: 1000ms;
+  --dur-title: 1600ms;
+  --dur-camera: 1800ms;
+  --dur-drift: 9000ms;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pan: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-ui: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-drift: cubic-bezier(0.37, 0, 0.63, 1);
+  --stagger-tick: 24ms;
+  --stagger-line: 90ms;
+  --letterbox: 8vh;
+  --slab-angle: 62deg;
+  --layout-max: 1440px;
+  --z-scene: 0;
+  --z-hud: 10;
+  --z-ui: 20;
+  --z-overlay: 40;
+  --z-cut: 60;
+}
+:root, [data-theme="survey"] {
+  --bg-000: #e9eaeb;
+  --bg-100: #f4f5f5;
+  --bg-200: #ffffff;
+  --bg-300: #d6d8da;
+  --bar: #050506;
+  --on-bar: #ebecec;
+  --line-100: #c4c7ca;
+  --line-200: #82878c;
+  --ink-100: #16181a;
+  --ink-200: #464b51;
+  --ink-300: #62676d;
+  --ghost: rgba(22,24,26,0.07);
+  --signal: #f2e205;
+  --on-signal: #16181a;
+  --signal-ink: #6b6100;
+  --flare: #d92d24;
+  --flare-ink: #b3241c;
+  --on-flare: #ffffff;
+  --band: #2a3fe0;
+  --on-band: #ffffff;
+  --valid: #0b7480;
+  --panel: rgba(40,43,47,0.84);
+  --panel-solid: #4f5256;
+  --on-panel: #f4f5f5;
+  --on-panel-2: #c3c7cb;
+  --fog: rgba(233,234,235,0.92);
+  --scrim: rgba(22,24,26,0.55);
+  --focus-ring: 0 0 0 2px #e9eaeb, 0 0 0 4px #16181a;
+}
+[data-theme="night"] {
+  --bg-000: #0c0d0f;
+  --bg-100: #14161a;
+  --bg-200: #1c1f22;
+  --bg-300: #2a2e33;
+  --bar: #050506;
+  --on-bar: #ebecec;
+  --line-100: #24272b;
+  --line-200: #5f656b;
+  --ink-100: #ebecec;
+  --ink-200: #a2a7ac;
+  --ink-300: #7a7f85;
+  --ghost: rgba(235,236,236,0.06);
+  --signal: #f2e205;
+  --on-signal: #16181a;
+  --signal-ink: #f2e205;
+  --flare: #ff4a3d;
+  --flare-ink: #ff4a3d;
+  --on-flare: #ffffff;
+  --band: #3d55ff;
+  --on-band: #ffffff;
+  --valid: #3fd0df;
+  --panel: rgba(20,22,26,0.86);
+  --panel-solid: #1c1f22;
+  --on-panel: #ebecec;
+  --on-panel-2: #a2a7ac;
+  --fog: rgba(12,13,15,0.92);
+  --scrim: rgba(0,0,0,0.7);
+  --focus-ring: 0 0 0 2px #0c0d0f, 0 0 0 4px #f2e205;
+}
+.cine-hero { font-family: var(--font-cine); font-size: 128px; line-height: 0.9; font-weight: 900; letter-spacing: -0.015em; }
+.cine-l { font-family: var(--font-cine); font-size: 64px; line-height: 0.98; font-weight: 800; letter-spacing: -0.01em; }
+.cine-s { font-family: var(--font-cine); font-size: 22px; line-height: 1.15; font-weight: 700; letter-spacing: 0.06em; }
+.title-xl { font-family: var(--font-sans); font-size: 72px; line-height: 0.95; font-weight: 800; letter-spacing: -0.035em; }
+.title-l { font-family: var(--font-sans); font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -0.025em; }
+.title-m { font-family: var(--font-sans); font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.name { font-family: var(--font-sans); font-size: 34px; line-height: 1.05; font-weight: 300; letter-spacing: -0.01em; }
+.body-l { font-family: var(--font-sans); font-size: 19px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+.body-s { font-family: var(--font-sans); font-size: 14px; line-height: 21px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.14em; }
+.data-xl { font-family: var(--font-sans); font-size: 96px; line-height: 0.85; font-weight: 700; letter-spacing: -0.05em; }
+.data { font-family: var(--font-mono); font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0.02em; }
+.micro { font-family: var(--font-mono); font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: 0.2em; }
