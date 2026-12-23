@@ -225,20 +225,32 @@ const painted = (on: THREE.Texture, off: THREE.Texture, level: { value: number }
       }`,
   });
 
-export async function buildDesk(scene: THREE.Scene, loading: THREE.LoadingManager) {
+/** `dark`: the opening starts with the light off, so the lit pictures are fetched after the rest (`lightReady` resolves with them). */
+export async function buildDesk(scene: THREE.Scene, loading: THREE.LoadingManager, dark: boolean) {
   const url = (file: string) => `${import.meta.env.BASE_URL}desk/${file}`;
-  const images = new THREE.TextureLoader(loading);
-  const picture = async (file: string) => {
-    const t = await images.loadAsync(url(`${file}.webp`));
+  const images = new THREE.ImageLoader(loading);
+  const first: Promise<void>[] = [];
+  const later: (() => Promise<void>)[] = [];
+  /** An empty (black) texture that fills in when its file arrives. */
+  const picture = (file: string, canWait = false) => {
+    const t = new THREE.Texture();
     t.flipY = false;
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
+    const fetchIt = async () => {
+      t.image = await images.loadAsync(url(`${file}.webp`));
+      t.needsUpdate = true;
+    };
+    if (canWait && dark) later.push(fetchIt);
+    else first.push(fetchIt());
     return t;
   };
-  const [gltf, roomOn, roomOff, thingsOn, thingsOff, phoneOn, phoneOff, tabletOn, tabletOff, code, keys] = await Promise.all([
-    new GLTFLoader(loading).setMeshoptDecoder(MeshoptDecoder).loadAsync(url("desk.glb")),
-    ...[`room-on${HALF}`, "room-off", `things-on${HALF}`, "things-off", "phone-on", "phone-off", "tablet-on", "tablet-off", "asus", "keys"].map(picture),
-  ]);
+  const roomOff = picture("room-off"), thingsOff = picture("things-off"), phoneOff = picture("phone-off"), tabletOff = picture("tablet-off"), keys = picture("keys");
+  const roomOn = picture(`room-on${HALF}`, true), thingsOn = picture(`things-on${HALF}`, true), phoneOn = picture("phone-on", true), tabletOn = picture("tablet-on", true);
+  const code = picture("asus", true);
+  const [gltf] = await Promise.all([new GLTFLoader(loading).setMeshoptDecoder(MeshoptDecoder).loadAsync(url("desk.glb")), ...first]);
+  const lightReady = Promise.all(later.map((fetchIt) => fetchIt()));
+  lightReady.catch(() => undefined); // the opening handles it when it waits for the light
 
   const root = new THREE.Group();
   root.name = "desk_root";
@@ -304,7 +316,7 @@ export async function buildDesk(scene: THREE.Scene, loading: THREE.LoadingManage
   };
 
   return {
-    monitor, monitorScreen, phone, tablet, lamp, setLamp, lampOn: () => lampIsOn, wake, redrawPhone,
+    lightReady, monitor, monitorScreen, phone, tablet, lamp, setLamp, lampOn: () => lampIsOn, wake, redrawPhone,
     redrawMonitor: () => drawMonitor(monitorCanvas),
     redrawTablet: () => drawTablet(tabletCanvas),
     /** Screen size in metres, for fitting the camera to it. */

@@ -19,13 +19,13 @@ npm run tokens     # regenerate src/styles/tokens.css from design/tokens.json
 
 | Plan beat | Status |
 |---|---|
-| Loader | Counter, progress bar and stage labels driven by the real load steps (fonts, set, screens). Holds the tagline for at least 1.2s. |
-| Opening | The desk in the dark, letterboxed. The light bar and the tablet come on, the camera leans back, and WELCOME is simply there with the name and role under it. **Skip intro** from the first frame (or Esc). Plays once; `?intro` replays it. |
+| Loader | Counter, progress bar and stage labels driven by the real load steps (fonts, set, screens). On a first visit the lit pictures download after it, while the desk is still dark. |
+| Opening | The desk in the dark, letterboxed. The light bar and the tablet come on, the camera leans back, and WELCOME is simply there with the name and role under it. **Skip intro** from the first frame (or Esc), and any click or key skips it once the desk is showing. Plays once; `?intro` replays it. |
 | Choose | Labels pinned to the monitor, phone and tablet. The pins send out a slow ring until you point at them; hover wipes the tag yellow, brightens that screen and slows the idle sway; cursor parallax uses `gsap.quickTo`. The phone buzzes now and then. Clicking the light bar on top of the monitor switches it. |
 | Monitor | Camera dollies until the screen fills the view, then the DOM takes over with the web projects (DossierCards). The 3D screen texture shares the overlay's layout, so the handover lands on the same picture. |
 | Phone | Phone lifts off the mat to face the camera, the screen wakes, then the PhoneDeck takes over (the cards follow your finger or mouse, or ← →). |
 | Tablet | The tablet lifts and turns on its side (upright on phones) with its screen off, then the About me page lights up on it: picture, bio, facts, résumé. |
-| Contact | Opened from the menu: the camera leans in and the light bar goes off, so the note is the last thing lit. |
+| Contact | Opened from the menu: the camera leans in, the light bar and the monitor go off, and the note is the last thing lit. |
 | Navigation | State machine (`loading → intro → choose ⇄ monitor / phone / about / contact`), menu tabs (arrow keys), Esc and a back chip, browser Back/Forward via `#monitor` `#phone` `#about` `#contact`, deep links. |
 | Access | Reduced motion: no opening, camera cuts under a 200ms fade, no drift or parallax. Keyboard: Tab between the labels, Enter opens, Esc backs out. Screen-reader announcements on each state. |
 | Small motion | One gesture for everything you press: a colour wipes in at the angle of the logo mark. The yellow menu tab slides, and the key you press goes down on screen. No gradients. |
@@ -65,4 +65,4 @@ Edit the Blender scripts, then run `blender/web.sh /some/work/folder` (about 8 m
 
 ## The résumé
 
-The résumé in `public/about/` has the phone number taken out. Take it out again when you replace the file.
+Edit `resume/index.html`, then run `scripts/resume.sh` (needs Chrome) to print it to `public/about/`. Both are public, so keep the phone number out.

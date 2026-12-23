@@ -348,3 +348,11 @@ body.is-flat { background: #e3e5e6; }
   .dp-root *, .dp-root *::before, .dp-root *::after { animation: none !important; }
   .dp-btn::before, .scene-label__tag, .scene-label__tag::before, .web__row, .web__row *, .web__row::before, .contact__links a::before, .tabs__on, .deck__card, .about__photo, .dp-root .web__close, .dp-root kbd { transition-duration: 0ms !important; transition-delay: 0ms !important; }
 }
+
+/* ---------- No scripts: the plain version covers the stuck loader (vite.config.ts writes it) ---------- */
+.plain { position: fixed; inset: 0; z-index: calc(var(--z-cut) + 2); overflow: auto; padding: 48px max(24px, calc(50vw - 340px)); background: #dcdfe1; color: #16181a; font-size: 17px; line-height: 1.55; }
+.plain h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; }
+.plain h2 { margin: 28px 0 4px; font-size: 21px; }
+.plain p { margin: 0 0 12px; }
+.plain ul { margin: 0; padding: 0; list-style: none; }
+.plain a { margin-right: 14px; color: inherit; }

@@ -60,6 +60,13 @@ async function moveTo(shot: Shot, opts?: { duration?: number; ease?: string }) {
 const seated = () => seatedShot(world.aspect);
 
 // ---------------------------------------------------------------- loader
+/** A file did not arrive: show the work as a plain page instead of a stuck loader. */
+function missingFile(err: unknown) {
+  console.error(err);
+  location.replace("?view=list");
+  return new Promise<never>(() => {});
+}
+
 async function runLoader() {
   playShot(ui.loader);
   const shown = { v: 0 };
@@ -76,9 +83,13 @@ async function runLoader() {
     target.v = pct;
     follow();
   };
-  const started = performance.now();
-
   stage("Loading fonts", 10);
+  world.loading.onProgress = (_url, done, total) => {
+    target.v = Math.max(target.v, 10 + (70 * done) / total);
+    follow();
+  };
+  const building = buildDesk(world.scene, world.loading, !skipIntro && !motion.reduced); // fetched alongside the fonts, not after them
+  building.catch(() => undefined); // handled below, once it is awaited
   await Promise.all([
     document.fonts.load('800 32px "DM Sans Variable"'),
     document.fonts.load('300 32px "DM Sans Variable"'),
@@ -86,18 +97,11 @@ async function runLoader() {
     document.fonts.load('700 32px "Danh Da"'),
     previewsReady(), // drawn onto the 3D screen
   ]).catch(() => undefined);
-  stage("Building the set", 45);
-  world.loading.onProgress = (_url, done, total) => {
-    target.v = 45 + (35 * done) / total;
-    follow();
-  };
+  stage("Building the set", Math.max(target.v, 45));
   try {
-    desk = await buildDesk(world.scene, world.loading);
+    desk = await building;
   } catch (err) {
-    // A file did not arrive: show the work as a plain page instead of a stuck loader.
-    console.error(err);
-    location.replace("?view=list");
-    return new Promise<never>(() => {});
+    return missingFile(err);
   }
   stage("Drawing the screens", 80);
   desk.redrawMonitor();
@@ -107,11 +111,7 @@ async function runLoader() {
   world.renderer.compile(world.scene, world.camera);
   stage("Ready", 100);
 
-  if (skipIntro) return wait(0.6); // let the counter land, then straight to the desk
-  // Even a fast load holds the counter for 1.2s, then 400ms at 100.
-  const elapsed = (performance.now() - started) / 1000;
-  await wait(Math.max(0, 1.2 - elapsed) + 0.6);
-  await wait(0.4);
+  await wait(0.6); // let the counter land
 }
 
 // ---------------------------------------------------------------- welcome title card
@@ -356,12 +356,18 @@ const machine = new Machine({
   },
 
   intro: {
-    enter() {
-      if (skipIntro || motion.reduced) {
+    async enter() {
+      const plays = !skipIntro && !motion.reduced;
+      if (plays) playShot(ui.cinema);
+      try {
+        await desk.lightReady; // on a slow connection the desk waits in the dark
+      } catch (err) {
+        return missingFile(err);
+      }
+      if (!plays || skipIntro) {
         rig.set(seated());
         return;
       }
-      playShot(ui.cinema);
       return new Promise<void>((resolve) => {
         resolveIntro = resolve;
         const tl = gsap.timeline({
@@ -371,10 +377,10 @@ const machine = new Machine({
           },
         });
         // The desk in the dark; the light bar and the tablet come on and you lean back in the chair.
-        tl.call(() => desk.setLamp(true, 0.5), undefined, 0.9);
-        tl.call(() => desk.wake("about", false), undefined, 1.2);
-        tl.call(() => void rig.flyTo(seated(), { duration: 2.2, ease: "power2.inOut" }), undefined, 1.2);
-        tl.set({}, {}, 3.4); // WELCOME waits for the camera
+        tl.call(() => desk.setLamp(true, 0.5), undefined, 0.3);
+        tl.call(() => desk.wake("about", false), undefined, 0.5);
+        tl.call(() => void rig.flyTo(seated(), { duration: 1.6, ease: "power2.inOut" }), undefined, 0.4);
+        tl.set({}, {}, 2); // WELCOME waits for the camera
         introTl = tl;
       });
     },
@@ -499,6 +505,7 @@ const machine = new Machine({
       rig.life.amount = 0.5;
       litBefore = desk.lampOn();
       desk.setLamp(false, 1.4); // the day is over: the note is the last thing lit
+      desk.wake("monitor", "off"); // it would sit bright behind the name and the menu
       await moveTo(SHOTS.contact, { duration: DUR.camera, ease: EASE.pan });
       await showOverlay(ui.contact);
       $("contactEmail").focus({ preventScroll: true });
@@ -507,6 +514,7 @@ const machine = new Machine({
     async exit(to) {
       await hideOverlay(ui.contact);
       if (litBefore) desk.setLamp(true, 0.5);
+      desk.wake("monitor", false);
       if (to === "choose") await moveTo(seated(), { duration: DUR.camera * 0.8, ease: EASE.pan });
       else {
         fireCut(ui.flash);
@@ -585,7 +593,6 @@ function skip() {
   if (machine.current === "intro" && introTl) {
     introTl.kill();
     introTl = null;
-    fireCut(ui.flash);
     rig.set(seated());
     resolveIntro?.();
   } else if (machine.current === "intro" && bossTl) {
@@ -593,6 +600,10 @@ function skip() {
   }
 }
 ui.skip.addEventListener("click", skip);
+// During the opening a click or a key anywhere skips ahead, so nobody has to sit through it.
+window.addEventListener("click", (e) => {
+  if (machine.current === "intro" && !(e.target as Element).closest("a, button")) skip();
+});
 
 const KEYCAPS: Record<string, string> = { Escape: "Esc", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→" };
 for (const type of ["keydown", "keyup"] as const) {
@@ -609,6 +620,7 @@ window.addEventListener("keydown", (e) => {
     else back();
     return;
   }
+  if (machine.current === "intro" && e.target === document.body && !["Tab", "Shift", "Control", "Alt", "Meta"].includes(e.key)) return skip();
   if (machine.current === "monitor" && !machine.isBusy && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
     e.preventDefault();
     roster.step(e.key === "ArrowDown" ? 1 : -1);

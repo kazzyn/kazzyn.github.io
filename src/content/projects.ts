@@ -23,6 +23,22 @@ export interface Project {
 
 export const webProjects: Project[] = [
   {
+    id: "usp-reservations-web",
+    img: "work/usp-web.webp",
+    name: "USP Reservations",
+    kind: "Demo site \u00b7 UI/UX",
+    story: [
+      "Students and staff share the same courts. Two people can't end up with the same slot, and someone still has to approve requests and check payments.",
+      "I redesigned the interface, then built live booking updates, payment controls for the admins, and the database rule that blocks double bookings.",
+      "It's still a demo site. You pick a court and a two-hour block, and staff can scan your QR pass at the door. Tests cover the booking flow and the database rules.",
+    ],
+    year: "2026",
+    stack: ["Next.js", "Supabase", "GSAP", "Tailwind"],
+    url: "https://reservation-system-inaks.vercel.app/",
+    cta: "Open live site",
+    word: "Book",
+  },
+  {
     id: "ptz-tracker",
     img: "work/ptz-tracker.webp",
     name: "PTZ Tracker",
@@ -49,26 +65,9 @@ export const webProjects: Project[] = [
       "The thesis is finished. An independent coach rated 27 of 30 results valid. On players it hadn't trained on, the model named the right serve about half the time.",
     ],
     year: "2026",
-    stack: ["Python", "YOLO", "GRU", "Android"],
+    stack: ["Python", "Kotlin", "TensorFlow Lite", "MediaPipe", "YOLO"],
     url: "https://thesis-research-site.vercel.app",
     word: "Serve",
-  },
-  {
-    id: "usp-reservations-web",
-    img: "work/usp-web.webp",
-    name: "USP Reservations",
-    kind: "Demo site \u00b7 UI/UX",
-    story: [
-      "Students and staff share the same courts. Two people can't end up with the same slot, and someone still has to approve requests and check payments.",
-      "I redesigned the interface, then built live booking updates, payment controls for the admins, and the database rule that blocks double bookings.",
-      "It's still a demo site. You pick a court and a two-hour block, and staff can scan your QR pass at the door. Tests cover the booking flow and the database rules.",
-    ],
-    year: "2026",
-    stack: ["Next.js", "Supabase", "GSAP", "Tailwind"],
-    // The live site (reservation-system-inaks.vercel.app) returns a 500; switch back once it is up.
-    url: "https://github.com/InakiVilla/ReservationSystem",
-    cta: "View code",
-    word: "Book",
   },
   {
     id: "fritz-reader",
@@ -114,9 +113,8 @@ export const mobileProjects: Project[] = [
     ],
     year: "2026",
     stack: ["Next.js", "Supabase", "GSAP"],
-    // The live site (reservation-system-inaks.vercel.app) returns a 500; switch back once it is up.
-    url: "https://github.com/InakiVilla/ReservationSystem",
-    cta: "View code",
+    url: "https://reservation-system-inaks.vercel.app/",
+    cta: "Open live site",
   },
   {
     id: "prophetize",

@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- The résumé behind public/about/ethan-leones-resume.pdf. Edit, then run scripts/resume.sh. No phone number: the PDF is public. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ethan Job T. Leones, Frontend Developer: Résumé</title>
+<meta name="author" content="Ethan Job T. Leones">
+<style>
+  @font-face { font-family: "DM Sans"; src: url("../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 1000; }
+  @page { size: A4; margin: 15mm 17mm 14mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 10.2pt/1.42 "Liberation Sans", Arial, Helvetica, sans-serif; color: #1f2224; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, .role { font-family: "DM Sans", Arial, sans-serif; color: #16181a; }
+  h1 { font-size: 25pt; line-height: 1.1; font-weight: 750; letter-spacing: -0.02em; }
+  .role { margin-top: 3pt; font-size: 12pt; font-weight: 600; }
+  .links { margin-top: 5pt; font-size: 9.6pt; color: #3c4145; }
+  h2 { margin: 14pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.2pt solid #16181a; font-size: 12pt; font-weight: 750; }
+  .item { break-inside: avoid; }
+  .item + .item { margin-top: 9pt; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  h3 { font-size: 11pt; font-weight: 700; }
+  .when { flex: none; font-size: 9.6pt; color: #3c4145; }
+  .what { font-size: 9.6pt; color: #3c4145; }
+  .what a { text-decoration: underline; text-underline-offset: 1.5pt; }
+  ul { margin: 2.5pt 0 0 12pt; }
+  li { padding-left: 2pt; }
+  li + li { margin-top: 1.5pt; }
+  .skills p + p { margin-top: 2pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ethan Job T. Leones</h1>
+  <p class="role">Frontend developer, third-year computer science student</p>
+  <p class="links">Cebu, Philippines | <a href="mailto:ethanleones36@gmail.com">ethanleones36@gmail.com</a> | <a href="https://noicetiful.github.io">noicetiful.github.io</a><br>
+  <a href="https://github.com/noicetiful">github.com/noicetiful</a> | <a href="https://www.linkedin.com/in/ethan-leones-3a98a538b">linkedin.com/in/ethan-leones-3a98a538b</a></p>
+</header>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="top"><h3>USP Reservations</h3><p class="when">Nov 2026 – Dec 2026</p></div>
+  <p class="what">School sports court booking site (demo) | Next.js, TypeScript, Supabase, PostgreSQL | <a href="https://reservation-system-inaks.vercel.app/">Live site</a></p>
+  <ul>
+    <li>Redesigned the interface for desktop and phone, from picking a court to the QR pass staff scan at the door</li>
+    <li>Built live booking updates and admin controls to confirm or reverse payments</li>
+    <li>Strengthened and tested the database rules that block double bookings and limit pending ones</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="top"><h3>Pasabay</h3><p class="when">Apr 2026 – May 2026</p></div>
+  <p class="what">Campus ride-sharing app, team of 3 | TypeScript, Expo, Express, Socket.IO, PostgreSQL | <a href="https://pasabay-ten.vercel.app/">Web app</a></p>
+  <ul>
+    <li>Won 2nd place at HackUSC 2026</li>
+    <li>Built live driver and passenger matching with seat limits and shared-fare calculation</li>
+    <li>Designed the driver and passenger screens, with live route maps and several passengers per trip</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="top"><h3>Pickleball Serve Analysis</h3><p class="when">Completed 2026</p></div>
+  <p class="what">Undergraduate thesis, team of 2 | Python, Kotlin, TensorFlow Lite, MediaPipe, YOLO | <a href="https://thesis-research-site.vercel.app/">Research site</a></p>
+  <ul>
+    <li>Built an offline Android app that classifies serve types from live camera video</li>
+    <li>Added hands-free start, spoken results and a video review of every serve</li>
+    <li>An independent coach rated 27 of 30 feedback results valid in the thesis evaluation</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="top"><h3>PTZ Tracker</h3><p class="when">Nov 2026 – Dec 2026</p></div>
+  <p class="what">Camera control app for church services | Python, NDI, Canon camera web API | <a href="https://github.com/jrsnleons/ptz-tracker">Code</a></p>
+  <ul>
+    <li>Added camera movement, presets, picture controls and an auto director that cuts on song slides</li>
+    <li>Used at a real church service; runs on Windows, Mac and Linux</li>
+    <li>Split a 2,800-line main file into modules, down to about 1,700 lines, and tested against a simulated camera</li>
+  </ul>
+</div>
+
+<h2>Work experience</h2>
+<div class="item">
+  <div class="top"><h3>Lexmark, Cebu City</h3><p class="when">2024</p></div>
+  <p class="what">Work Immersion Student (Grade 12)</p>
+  <ul><li>Built a mobile app with a partner, powered by an existing AI model</li></ul>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <div class="top"><h3>University of San Carlos, Cebu</h3><p class="when">Expected 2027</p></div>
+  <p class="what">Bachelor of Science in Computer Science</p>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> TypeScript, JavaScript, Python, C, C#, PHP, SQL, HTML, CSS</p>
+  <p><b>Frameworks:</b> React, Next.js, Node.js, Express, Expo, .NET MAUI</p>
+  <p><b>Databases and tools:</b> PostgreSQL, MySQL, Supabase, Git, GitHub, Vercel, Android Studio</p>
+</div>
+</body>
+</html>
